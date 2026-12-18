@@ -152,7 +152,7 @@ main { padding: 16px; }
   padding: 6px;
   line-height: 1;
 }
-.editing .tile { animation: wiggle 0.3s ease-in-out infinite alternate; }
+.editing .tile:not(.dragging) { animation: wiggle 0.3s ease-in-out infinite alternate; }
 @keyframes wiggle { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
 
 .empty {
@@ -215,7 +215,8 @@ main { padding: 16px; }
   cursor: pointer;
 }
 
-.img-row { display: flex; align-items: center; gap: 12px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row.wrap { flex-wrap: wrap; gap: 8px; }
 .preview {
   width: 64px;
   height: 64px;
@@ -249,3 +250,59 @@ main { padding: 16px; }
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   z-index: 100;
 }
+
+/* ---------- Versione 2 ---------- */
+
+/* Tasto della tastiera (solo su computer con mouse) */
+.tile-key {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 1.8em;
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.tile-loop {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.1rem;
+}
+@media (hover: none) {
+  .tile-key, .keyboard-only { display: none; }
+}
+
+/* Trascinamento in modalità modifica */
+.editing .tile-circle { touch-action: none; cursor: grab; }
+.tile.dragging {
+  position: relative;
+  z-index: 50;
+  opacity: 0.9;
+  cursor: grabbing;
+}
+.tile.dragging .tile-circle { box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6); }
+
+/* Volume e loop */
+input[type="range"] { flex: 1; accent-color: var(--primary); min-height: 32px; }
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.check input { width: 24px; height: 24px; accent-color: var(--primary); flex-shrink: 0; }
+
+/* Finestra "Altro" */
+.more-section { margin-bottom: 18px; }
+.more-section h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.more-section p { margin: 0 0 10px; line-height: 1.4; }
+.more-section ol { margin: 0; padding-left: 1.3em; line-height: 1.6; }
