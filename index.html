@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121218">
+  <title>Soundboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🔊 Soundboard</h1>
+    <div class="actions">
+      <button id="btn-add" class="btn btn-primary" type="button">➕ Aggiungi suono</button>
+      <button id="btn-edit" class="btn" type="button" aria-pressed="false">✏️ Modifica</button>
+      <button id="btn-stop" class="btn btn-danger" type="button">⏹ Stop tutto</button>
+    </div>
+  </header>
+
+  <p id="edit-hint" class="hint" hidden>Modalità modifica: tocca un tasto per rinominarlo, cambiarne il colore o eliminarlo.</p>
+
+  <main>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <div id="empty" class="empty" hidden>
+      <p>Nessun suono ancora.</p>
+      <p>Tocca <strong>➕ Aggiungi suono</strong> per iniziare.</p>
+    </div>
+  </main>
+
+  <dialog id="dlg" class="dialog">
+    <form id="form" method="dialog">
+      <h2 id="dlg-title">Aggiungi suono</h2>
+
+      <label class="field">
+        <span>File audio (mp3, wav, m4a)</span>
+        <input id="f-audio" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac">
+        <small id="f-audio-info" class="muted"></small>
+      </label>
+
+      <label class="field">
+        <span>Nome</span>
+        <input id="f-name" type="text" maxlength="40" placeholder="Es. Applausi" required>
+      </label>
+
+      <div class="field">
+        <span>Colore</span>
+        <div id="swatches" class="swatches"></div>
+      </div>
+
+      <label class="field">
+        <span>Emoji (facoltativa)</span>
+        <input id="f-emoji" type="text" maxlength="8" placeholder="Es. 👏">
+      </label>
+
+      <div class="field">
+        <span>Immagine (facoltativa, es. il meme)</span>
+        <input id="f-image" type="file" accept="image/*">
+        <div class="img-row">
+          <div id="f-preview" class="preview"></div>
+          <button id="f-image-clear" class="btn btn-small" type="button" hidden>Togli immagine</button>
+        </div>
+      </div>
+
+      <p id="f-error" class="error" hidden></p>
+
+      <div class="dlg-buttons">
+        <button id="f-delete" class="btn btn-danger" type="button" hidden>🗑 Elimina</button>
+        <span class="spacer"></span>
+        <button id="f-cancel" class="btn" type="button">Annulla</button>
+        <button id="f-save" class="btn btn-primary" type="submit">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
